@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "name": "ratemesh",
+      "type": "com.ratemesh.config.RateLimitProperties",
+      "sourceType": "com.ratemesh.config.RateLimitProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "ratemesh.default-strategy",
+      "type": "java.lang.String",
+      "sourceType": "com.ratemesh.config.RateLimitProperties"
+    },
+    {
+      "name": "ratemesh.rules",
+      "type": "java.util.List<com.ratemesh.config.RateLimitProperties$RuleConfig>",
+      "sourceType": "com.ratemesh.config.RateLimitProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}

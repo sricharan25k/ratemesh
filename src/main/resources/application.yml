@@ -1,0 +1,47 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      connect-timeout: 2s
+      timeout: 1s
+
+ratemesh:
+  default-strategy: sliding
+  rules:
+    - route: /api/orders
+      strategy: fixed
+      limit: 5
+      window-seconds: 60
+    - route: /api/search
+      strategy: sliding
+      limit: 10
+      window-seconds: 60
+    - route: DEFAULT
+      strategy: sliding
+      limit: 20
+      window-seconds: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus, metrics, info
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      all: false
+      ratemesh: true
+    tags:
+      application: ratemesh
+      environment: ${APP_ENV:local}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  level:
+    com.ratemesh: INFO

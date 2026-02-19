@@ -1,0 +1,8 @@
+.git
+.gitignore
+target/
+*.md
+*.log
+docker-compose.yml
+Dockerfile
+.mvn/wrapper/maven-wrapper.jar
